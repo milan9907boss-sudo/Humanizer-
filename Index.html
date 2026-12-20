@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary SEO Meta Tags -->
+    <title>HumanTouch AI Pro — Free AI to Human Text Converter &amp; AI Detector</title>
+    <meta name="description" content="Transform robotic AI text into natural, authentic human writing in 60+ languages. Free AI Humanizer, Easy Simplifier, AI Detector, Smart Notes, and Grammar Polisher with unlimited word support.">
+    <meta name="keywords" content="AI to human text converter, humanize AI text, free AI detector, bypass robotic AI tone, simplify text, smart study notes, grammar polisher, multilingual AI humanizer">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://your-domain.com/">
+
+    <!-- OpenGraph / Social Sharing Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HumanTouch AI Pro — Transform Robotic AI Text into Natural Human Writing">
+    <meta property="og:description" content="5 free AI writing &amp; analysis tools in 60+ languages with unlimited word auto-chunking. Built for students, writers, and creators.">
+    <meta property="og:url" content="https://your-domain.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HumanTouch AI Pro — AI to Human Writing Studio">
+    <meta name="twitter:description" content="Humanize AI text, simplify complex passages, detect AI patterns, and polish grammar in 60+ languages.">
+
+    <!-- STEP 4: PASTE GOOGLE SEARCH CONSOLE META TAG BELOW -->
+    <!-- Example: <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+
+    <!-- STEP 4: PASTE GOOGLE ADSENSE SCRIPT BELOW -->
+    <!-- Example: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#050816',
+                            900: '#0b1121',
+                            850: '#111a2e',
+                            800: '#19253f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Aurora Mesh Background */
+        .aurora-bg {
+            background-image:
+                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(99, 102, 241, 0.15), transparent 65%),
+                radial-gradient(circle 420px at 92% 16%, rgba(6, 182, 212, 0.10), transparent 70%),
+                radial-gradient(circle 380px at 8% 78%, rgba(139, 92, 246, 0.08), transparent 70%);
+        }
+        .dark .aurora-bg {
+            background-image:
+                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(99, 102, 241, 0.26), transparent 65%),
+                radial-gradient(circle 450px at 92% 14%, rgba(6, 182, 212, 0.14), transparent 70%),
+                radial-gradient(circle 420px at 8% 82%, rgba(139, 92, 246, 0.14), transparent 70%);
+        }
+
+        /* Premium Glassmorphic Surface */
+        .studio-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+        }
+        .dark .studio-card {
+            background: rgba(11, 17, 33, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+        }
+
+        /* Interactive Tool Card */
+        .tool-card {
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-2px);
+        }
+        .tool-card:active {
+            transform: translateY(0px) scale(0.985);
+        }
+
+        /* Primary CTA Gradient Button */
+        .btn-cta {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0891b2 100%);
+            background-size: 200% 200%;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-cta:hover:not(:disabled) {
+            background-position: right center;
+            box-shadow: 0 14px 28px -6px rgba(99, 102, 241, 0.55);
+            transform: translateY(-1.5px);
+        }
+        .btn-cta:active:not(:disabled) {
+            transform: translateY(0px) scale(0.99);
+        }
+
+        /* Laser Scanner Overlay */
+        .laser-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .laser-overlay.active {
+            opacity: 1;
+        }
+        .laser-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #22d3ee 28%, #a78bfa 50%, #22d3ee 72%, transparent 100%);
+            box-shadow: 0 0 18px 3px rgba(34, 211, 238, 0.8);
+            animation: laserMove 1.7s ease-in-out infinite;
+        }
+        .laser-glow {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 76px;
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.16), transparent);
+            animation: laserGlowMove 1.7s ease-in-out infinite;
+        }
+        @keyframes laserMove {
+            0% { top: 0%; }
+            50% { top: calc(100% - 3px); }
+            100% { top: 0%; }
+        }
+        @keyframes laserGlowMove {
+            0% { top: 0%; }
+            50% { top: calc(100% - 76px); }
+            100% { top: 0%; }
+        }
+
+        /* Custom Scrollbars */
+        .nice-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .nice-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .nice-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        .nice-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55);
+        }
+
+        .gauge-circle {
+            transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .meter-bar {
+            transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-studio-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300 aurora-bg selection:bg-indigo-500/25">
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none items-center sm:items-end"></div>
+
+    <!-- ======================================================================= -->
+    <!-- TOP NAVIGATION BAR                                                      -->
+    <!-- ======================================================================= -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-studio-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0 ring-1 ring-white/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">HumanTouch AI</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-sm">PRO</span>
+                    </div>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block -mt-0.5">
+                        AI to Human Writing Studio
+                    </p>
+                </div>
+            </a>
+
+            <!-- Utility Toolbar (Clean, No Duplicates) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="historyOpenBtn" type="button"
+                    class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
+                    <span>🕒</span>
+                    <span class="hidden md:inline">History</span>
+                    <span id="historyBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <button id="soundToggleBtn" type="button" title="Toggle Sound Effects"
+                    class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
+                    <span id="soundEmoji">🔊</span>
+                    <span class="hidden lg:inline">Sound</span>
+                </button>
+
+                <button id="themeToggleBtn" type="button" title="Switch Dark / Light Theme"
+                    class="flex items-center justify-center w-9 h-9 rounded-xl text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
+                    <span id="themeEmoji">☀️</span>
+                </button>
+
+                <button id="guideOpenBtn" type="button"
+                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 transition-all active:scale-95">
+                    <span>❓</span>
+                    <span class="hidden sm:inline">How to Use</span>
+                </button>
+
+                <button id="settingsOpenBtn" type="button" title="Backend & API Settings"
+                    class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
+                    <span>⚙️</span>
+                    <span class="hidden md:inline">Settings</span>
+                    <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-studio-950" title="Netlify Backend Ready"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- MAIN STUDIO CONTAINER                                                   -->
+    <!-- ======================================================================= -->
+    <main id="top" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- HERO SECTION -->
+        <section class="text-center max-w-3xl mx-auto space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/20 text-[11px] sm:text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>5 Pro Tools • 60+ Languages • Unlimited Words</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Transform Robotic AI Text into
+                <span class="bg-gradient-to-r from-indigo-600 via-violet-500 to-cyan-500 bg-clip-text text-transparent">Natural Human Writing</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
+                Free, fast, and private writing studio for students, bloggers, and creators. Follow 3 simple steps below to humanize, simplify, polish, or scan any text.
+            </p>
+        </section>
+
+        <!-- ADSENSE AD UNIT 1 (Top / Below Hero) -->
+
+        <!-- =================================================================== -->
+        <!-- STEP 1: CHOOSE YOUR TOOL                                            -->
+        <!-- =================================================================== -->
+        <section id="workspace" aria-label="Step 1 Choose Tool" class="space-y-3">
+            <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white shadow-sm">STEP 1</span>
+                    <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Choose a Tool</h2>
+                </div>
+                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Select any card to switch mode</span>
+            </div>
+
+            <!-- 5 Interactive Tool Cards -->
+            <div id="toolCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+                <button type="button" data-tool="humanize" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-lg">✨</span>
+                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Humanize Pro</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Remove AI clichés &amp; robotic rhythm.</p>
+                    </div>
+                </button>
+
+                <button type="button" data-tool="simple" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center text-lg">💡</span>
+                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Easy &amp; Simple</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Rewrite in crystal-clear everyday language.</p>
+                    </div>
+                </button>
+
+                <button type="button" data-tool="detector" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-sky-500/20 border border-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center text-lg">🔍</span>
+                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">AI Detector</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Scan AI probability score &amp; actionable tips.</p>
+                    </div>
+                </button>
+
+                <button type="button" data-tool="notes" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 border border-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center text-lg">📝</span>
+                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Smart Notes</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">

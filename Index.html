@@ -1,341 +1,1430 @@
-
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HumanTouch AI PRO — AI-to-Human Writing Studio</title>
+  <style>
+    :root {
+      --bg: #070913;
+      --bg-grad: radial-gradient(circle at top center, rgba(108, 99, 255, 0.16), transparent 55%);
+      --card: #111526;
+      --card-hover: #171c33;
+      --input-bg: #0a0d1a;
+      --border: #232942;
+      --accent: #6c63ff;
+      --accent-2: #3b82f6;
+      --accent-glow: rgba(108, 99, 255, 0.25);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --danger: #f87171;
+      --warning: #fbbf24;
+    }
 
-    <!-- Primary SEO Meta Tags -->
-    <title>HumanTouch AI Pro — Free AI to Human Text Converter &amp; AI Detector</title>
-    <meta name="description" content="Transform robotic AI text into natural, authentic human writing in 60+ languages. Free AI Humanizer, Easy Simplifier, AI Detector, Smart Notes, and Grammar Polisher with unlimited word support.">
-    <meta name="keywords" content="AI to human text converter, humanize AI text, free AI detector, bypass robotic AI tone, simplify text, smart study notes, grammar polisher, multilingual AI humanizer">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://your-domain.com/">
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-grad: radial-gradient(circle at top center, rgba(108, 99, 255, 0.1), transparent 55%);
+      --card: #ffffff;
+      --card-hover: #f8faff;
+      --input-bg: #f8fafc;
+      --border: #dbe2f0;
+      --accent: #5b52f5;
+      --accent-2: #2563eb;
+      --accent-glow: rgba(91, 82, 245, 0.18);
+      --text: #0f172a;
+      --muted: #64748b;
+    }
 
-    <!-- OpenGraph / Social Sharing Meta Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="HumanTouch AI Pro — Transform Robotic AI Text into Natural Human Writing">
-    <meta property="og:description" content="5 free AI writing &amp; analysis tools in 60+ languages with unlimited word auto-chunking. Built for students, writers, and creators.">
-    <meta property="og:url" content="https://your-domain.com/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HumanTouch AI Pro — AI to Human Writing Studio">
-    <meta name="twitter:description" content="Humanize AI text, simplify complex passages, detect AI patterns, and polish grammar in 60+ languages.">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    <!-- STEP 4: PASTE GOOGLE SEARCH CONSOLE META TAG BELOW -->
-    <!-- Example: <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+    body {
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-    <!-- STEP 4: PASTE GOOGLE ADSENSE SCRIPT BELOW -->
-    <!-- Example: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 14, 28, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
 
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.85);
+    }
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
-                    },
-                    colors: {
-                        studio: {
-                            950: '#050816',
-                            900: '#0b1121',
-                            850: '#111a2e',
-                            800: '#19253f',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-    <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-        /* Subtle Aurora Mesh Background */
-        .aurora-bg {
-            background-image:
-                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(99, 102, 241, 0.15), transparent 65%),
-                radial-gradient(circle 420px at 92% 16%, rgba(6, 182, 212, 0.10), transparent 70%),
-                radial-gradient(circle 380px at 8% 78%, rgba(139, 92, 246, 0.08), transparent 70%);
-        }
-        .dark .aurora-bg {
-            background-image:
-                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(99, 102, 241, 0.26), transparent 65%),
-                radial-gradient(circle 450px at 92% 14%, rgba(6, 182, 212, 0.14), transparent 70%),
-                radial-gradient(circle 420px at 8% 82%, rgba(139, 92, 246, 0.14), transparent 70%);
-        }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
 
-        /* Premium Glassmorphic Surface */
-        .studio-card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            box-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
-        }
-        .dark .studio-card {
-            background: rgba(11, 17, 33, 0.84);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-        }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
 
-        /* Interactive Tool Card */
-        .tool-card {
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-        }
-        .tool-card:hover {
-            transform: translateY(-2px);
-        }
-        .tool-card:active {
-            transform: translateY(0px) scale(0.985);
-        }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
 
-        /* Primary CTA Gradient Button */
-        .btn-cta {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0891b2 100%);
-            background-size: 200% 200%;
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .btn-cta:hover:not(:disabled) {
-            background-position: right center;
-            box-shadow: 0 14px 28px -6px rgba(99, 102, 241, 0.55);
-            transform: translateY(-1.5px);
-        }
-        .btn-cta:active:not(:disabled) {
-            transform: translateY(0px) scale(0.99);
-        }
+    .pro-badge {
+      background: linear-gradient(135deg, #6366f1, #2563eb);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
+    }
 
-        /* Laser Scanner Overlay */
-        .laser-overlay {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 20;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
-        .laser-overlay.active {
-            opacity: 1;
-        }
-        .laser-line {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent 0%, #22d3ee 28%, #a78bfa 50%, #22d3ee 72%, transparent 100%);
-            box-shadow: 0 0 18px 3px rgba(34, 211, 238, 0.8);
-            animation: laserMove 1.7s ease-in-out infinite;
-        }
-        .laser-glow {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 76px;
-            background: linear-gradient(180deg, rgba(34, 211, 238, 0.16), transparent);
-            animation: laserGlowMove 1.7s ease-in-out infinite;
-        }
-        @keyframes laserMove {
-            0% { top: 0%; }
-            50% { top: calc(100% - 3px); }
-            100% { top: 0%; }
-        }
-        @keyframes laserGlowMove {
-            0% { top: 0%; }
-            50% { top: calc(100% - 76px); }
-            100% { top: 0%; }
-        }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-        /* Custom Scrollbars */
-        .nice-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .nice-scroll::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .nice-scroll::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.35);
-            border-radius: 9999px;
-        }
-        .nice-scroll::-webkit-scrollbar-thumb:hover {
-            background: rgba(148, 163, 184, 0.55);
-        }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
 
-        .gauge-circle {
-            transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .meter-bar {
-            transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade {
-            animation: fadeSlide 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-    </style>
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    @media (max-width: 600px) {
+      .btn-label { display: none; }
+      .icon-btn { width: 36px; padding: 0; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #a5b4fc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    [data-theme="light"] .pill-tag {
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #818cf8, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Step Headers */
+    .step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      margin-top: 24px;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      background: var(--accent-glow);
+      color: #a5b4fc;
+      border: 1px solid rgba(108, 99, 255, 0.35);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    [data-theme="light"] .step-badge {
+      color: var(--accent);
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .step-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tool-card:last-child:nth-child(odd) {
+        grid-column: span 2;
+      }
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      user-select: none;
+    }
+
+    .tool-card:hover {
+      border-color: var(--accent);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .tool-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(108, 99, 255, 0.14), var(--card));
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(108, 99, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .tool-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tool-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Workspace Card */
+    .workspace {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .input-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .active-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #a5b4fc;
+    }
+
+    [data-theme="light"] .active-mode-pill {
+      color: var(--accent);
+    }
+
+    .quick-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 175px;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .input-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .lang-indicator {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Controls Grid */
+    .options-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .option-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      background: var(--input-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .chip.active {
+      background: var(--accent-glow);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    select.styled-select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select.styled-select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Main Action Button */
+    .cta-row {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    .primary-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error Box */
+    .error-box {
+      margin-top: 14px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: var(--danger);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* Output Section */
+    .output-card {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      border-radius: 18px;
+      padding: 18px;
+      display: none;
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    .output-card.show {
+      display: block;
+      animation: fadeUp 0.28s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .output-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .output-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* AI Score Bar (shown in detector mode) */
+    .score-meter {
+      display: none;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .score-meter.show {
+      display: block;
+    }
+
+    .score-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .score-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #fbbf24, #ef4444);
+      transition: width 0.6s ease;
+    }
+
+    .output-content {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 0.96rem;
+      color: var(--text);
+      min-height: 100px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .modal-body ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-body strong {
+      color: var(--text);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+    }
+
+    .history-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+    }
+
+    .history-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #818cf8;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .history-preview {
+      font-size: 0.83rem;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 dark:bg-studio-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300 aurora-bg selection:bg-indigo-500/25">
+<body>
 
-    <!-- Toast Notifications -->
-    <div id="toastContainer" class="fixed bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none items-center sm:items-end"></div>
-
-    <!-- ======================================================================= -->
-    <!-- TOP NAVIGATION BAR                                                      -->
-    <!-- ======================================================================= -->
-    <header class="sticky top-0 z-40 bg-white/85 dark:bg-studio-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Logo -->
-            <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0 ring-1 ring-white/20 group-hover:scale-105 transition-transform">
-                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-                    </svg>
-                </div>
-                <div class="truncate">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">HumanTouch AI</span>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-sm">PRO</span>
-                    </div>
-                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block -mt-0.5">
-                        AI to Human Writing Studio
-                    </p>
-                </div>
-            </a>
-
-            <!-- Utility Toolbar (Clean, No Duplicates) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button id="historyOpenBtn" type="button"
-                    class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
-                    <span>🕒</span>
-                    <span class="hidden md:inline">History</span>
-                    <span id="historyBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
-                </button>
-
-                <button id="soundToggleBtn" type="button" title="Toggle Sound Effects"
-                    class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
-                    <span id="soundEmoji">🔊</span>
-                    <span class="hidden lg:inline">Sound</span>
-                </button>
-
-                <button id="themeToggleBtn" type="button" title="Switch Dark / Light Theme"
-                    class="flex items-center justify-center w-9 h-9 rounded-xl text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
-                    <span id="themeEmoji">☀️</span>
-                </button>
-
-                <button id="guideOpenBtn" type="button"
-                    class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 transition-all active:scale-95">
-                    <span>❓</span>
-                    <span class="hidden sm:inline">How to Use</span>
-                </button>
-
-                <button id="settingsOpenBtn" type="button" title="Backend & API Settings"
-                    class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95">
-                    <span>⚙️</span>
-                    <span class="hidden md:inline">Settings</span>
-                    <span id="backendStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-studio-950" title="Netlify Backend Ready"></span>
-                </button>
-            </div>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon">✨</div>
+        <div class="brand-text">
+          <div class="brand-title">HumanTouch AI <span class="pro-badge">PRO</span></div>
+          <div class="brand-sub">AI-to-Human Writing Studio</div>
         </div>
-    </header>
+      </div>
 
-    <!-- ======================================================================= -->
-    <!-- MAIN STUDIO CONTAINER                                                   -->
-    <!-- ======================================================================= -->
-    <main id="top" class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+      <div class="nav-actions">
+        <button class="icon-btn" id="historyBtn" title="History">
+          <span>🕒</span><span class="btn-label">History</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Switch Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <button class="icon-btn" id="helpBtn" title="How to Use">
+          <span>❓</span><span class="btn-label">How to Use</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">
+          <span>⚙️</span><span class="btn-label">Settings</span><span class="status-dot" id="apiStatusDot"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-        <!-- HERO SECTION -->
-        <section class="text-center max-w-3xl mx-auto space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/20 text-[11px] sm:text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>5 Pro Tools • 60+ Languages • Unlimited Words</span>
-            </div>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill-tag">✨ 5 Pro Tools • 60+ Languages • Unlimited Words</div>
+      <h1>Transform Robotic AI Text Into <span>Natural Human Writing</span></h1>
+      <p>Free, fast, and private writing studio for students, bloggers, and creators. Follow 3 simple steps below to humanize, simplify, polish, or scan any text.</p>
+    </section>
 
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                Transform Robotic AI Text into
-                <span class="bg-gradient-to-r from-indigo-600 via-violet-500 to-cyan-500 bg-clip-text text-transparent">Natural Human Writing</span>
-            </h1>
+    <!-- STEP 1: Choose Tool -->
+    <div class="step-row">
+      <div class="step-left">
+        <span class="step-badge">STEP 1</span>
+        <span class="step-title">Choose a Tool</span>
+      </div>
+      <span class="step-hint">Tap any card to switch mode</span>
+    </div>
 
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
-                Free, fast, and private writing studio for students, bloggers, and creators. Follow 3 simple steps below to humanize, simplify, polish, or scan any text.
-            </p>
-        </section>
+    <section class="tools-grid" id="toolsGrid">
+      <div class="tool-card active" data-mode="humanize">
+        <div class="tool-icon">✨</div>
+        <h3>Humanize Pro</h3>
+        <p>Remove AI clichés & robotic rhythm naturally.</p>
+      </div>
 
-        <!-- ADSENSE AD UNIT 1 (Top / Below Hero) -->
+      <div class="tool-card" data-mode="simple">
+        <div class="tool-icon">💡</div>
+        <h3>Easy & Simple</h3>
+        <p>Rewrite in crystal-clear everyday language.</p>
+      </div>
 
-        <!-- =================================================================== -->
-        <!-- STEP 1: CHOOSE YOUR TOOL                                            -->
-        <!-- =================================================================== -->
-        <section id="workspace" aria-label="Step 1 Choose Tool" class="space-y-3">
-            <div class="flex items-center justify-between px-0.5">
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white shadow-sm">STEP 1</span>
-                    <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Choose a Tool</h2>
-                </div>
-                <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Select any card to switch mode</span>
-            </div>
+      <div class="tool-card" data-mode="detector">
+        <div class="tool-icon">🔍</div>
+        <h3>AI Detector</h3>
+        <p>Scan AI probability score & actionable tips.</p>
+      </div>
 
-            <!-- 5 Interactive Tool Cards -->
-            <div id="toolCards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
-                <button type="button" data-tool="humanize" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
-                    <div class="flex items-center justify-between w-full">
-                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-lg">✨</span>
-                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
-                    </div>
-                    <div>
-                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Humanize Pro</p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Remove AI clichés &amp; robotic rhythm.</p>
-                    </div>
-                </button>
+      <div class="tool-card" data-mode="notes">
+        <div class="tool-icon">📝</div>
+        <h3>Smart Notes</h3>
+        <p>Turn long paragraphs into structured study notes.</p>
+      </div>
 
-                <button type="button" data-tool="simple" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
-                    <div class="flex items-center justify-between w-full">
-                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center text-lg">💡</span>
-                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
-                    </div>
-                    <div>
-                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Easy &amp; Simple</p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Rewrite in crystal-clear everyday language.</p>
-                    </div>
-                </button>
+      <div class="tool-card" data-mode="polish">
+        <div class="tool-icon">🎯</div>
+        <h3>Grammar & Polish</h3>
+        <p>Fix grammar mistakes & boost clarity smoothly.</p>
+      </div>
+    </section>
 
-                <button type="button" data-tool="detector" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
-                    <div class="flex items-center justify-between w-full">
-                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-sky-500/20 border border-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center text-lg">🔍</span>
-                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
-                    </div>
-                    <div>
-                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">AI Detector</p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">Scan AI probability score &amp; actionable tips.</p>
-                    </div>
-                </button>
+    <!-- STEP 2: Input Workspace -->
+    <div class="step-row" id="workspaceAnchor">
+      <div class="step-left">
+        <span class="step-badge">STEP 2</span>
+        <span class="step-title">Paste Your Text</span>
+      </div>
+      <span class="step-hint">English, বাংলা, हिन्दी & 60+</span>
+    </div>
 
-                <button type="button" data-tool="notes" class="tool-card text-left p-3.5 rounded-2xl border-2 relative flex flex-col gap-2">
-                    <div class="flex items-center justify-between w-full">
-                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 border border-violet-500/20 text-violet-600 dark:text-violet-300 flex items-center justify-center text-lg">📝</span>
-                        <span class="active-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">✓</span>
-                    </div>
-                    <div>
-                        <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">Smart Notes</p>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+    <section class="workspace">
+      <div class="input-toolbar">
+        <div class="active-mode-pill" id="activeModeLabel">✨ Mode: Humanize Pro</div>
+        <div class="quick-btns">
+          <button type="button" class="mini-btn" id="sampleBtn">⚡ Try Sample</button>
+          <button type="button" class="mini-btn" id="pasteBtn">📋 Paste</button>
+          <button type="button" class="mini-btn" id="clearBtn">🗑️ Clear</button>
+        </div>
+      </div>
+
+      <textarea id="inputText" placeholder="Paste your AI-generated essay, assignment, YouTube script, or blog post here... (English, বাংলা, हिन्दी supported)"></textarea>
+
+      <div class="input-footer">
+        <span id="wordStats">0 words • 0 characters</span>
+        <span class="lang-indicator" id="detectedLang">🌐 Auto-Language Match</span>
+      </div>
+
+      <!-- Options -->
+      <div class="options-section" id="optionsSection">
+        <div class="option-group">
+          <label>Writing Style / Tone</label>
+          <div class="chip-row" id="styleChips">
+            <button type="button" class="chip active" data-style="Natural / Casual">Natural / Casual</button>
+            <button type="button" class="chip" data-style="Academic / Assignment">Academic</button>
+            <button type="button" class="chip" data-style="Professional">Professional</button>
+            <button type="button" class="chip" data-style="Storytelling">Storytelling</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>Output Language</label>
+          <select class="styled-select" id="languageSelect">
+            <option value="Auto">Auto-Match Input Language</option>
+            <option value="English">English</option>
+            <option value="Bengali">বাংলা (Bengali)</option>
+            <option value="Hindi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+
+        <div class="option-group">
+          <label>Humanize Strength</label>
+          <select class="styled-select" id="strengthSelect">
+            <option value="Balanced">Balanced (Recommended)</option>
+            <option value="Light">Light Touch (Keep original structure)</option>
+            <option value="Deep">Deep Rewrite (Maximum human flow)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" class="primary-btn" id="runBtn">
+          <span class="spinner"></span>
+          <span id="runBtnText">✨ Run Humanize Pro</span>
+        </button>
+      </div>
+
+      <div class="error-box" id="errorBox"></div>
+    </section>
+
+    <!-- STEP 3: Output -->
+    <section class="output-card" id="outputCard">
+      <div class="output-top">
+        <div class="output-title" id="outputTitle">✅ Result — Humanize Pro</div>
+        <div class="quick-btns">
+          <button type="button" class="mini-btn" id="copyBtn">📋 Copy</button>
+          <button type="button" class="mini-btn" id="rerunBtn">🔄 Re-run</button>
+          <button type="button" class="mini-btn" id="downloadBtn">⬇️ Save .txt</button>
+        </div>
+      </div>
+
+      <div class="score-meter" id="scoreMeter">
+        <div class="score-labels">
+          <span id="aiScoreText">AI Probability: --%</span>
+          <span id="humanScoreText">Human Feel: --%</span>
+        </div>
+        <div class="score-track">
+          <div class="score-fill" id="scoreFill"></div>
+        </div>
+      </div>
+
+      <div class="output-content" id="outputText"></div>
+      <div class="input-footer" style="margin-top: 10px;">
+        <span id="outputStats">0 words</span>
+        <span style="color: var(--muted);">Processed via Gemini AI</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- History Modal -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🕒 Recent History</h2>
+        <button class="close-btn" data-close="historyModal">✕</button>
+      </div>
+      <div class="modal-body" id="historyList"></div>
+      <div style="margin-top: 12px; text-align: right;">
+        <button class="mini-btn" id="clearHistoryBtn" style="color: var(--danger);">Clear All History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>❓ How to Use HumanTouch AI</h2>
+        <button class="close-btn" data-close="helpModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol>
+          <li><strong>Step 1 — Pick a Tool:</strong> Tap Humanize Pro, Easy & Simple, AI Detector, Smart Notes, or Grammar & Polish.</li>
+          <li><strong>Step 2 — Paste Text & Style:</strong> Paste your English, Bengali, or Hindi text. Choose your preferred tone and language.</li>
+          <li><strong>Step 3 — Generate & Copy:</strong> Tap the Run button. Your result will appear in seconds ready to copy or download.</li>
+          <li><strong>Server / API Settings:</strong> By default, the app uses your secure Netlify backend (<code>GEMINI_API_KEY</code>). You can also switch to Direct API Key mode in Settings for offline/local testing.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ App Settings</h2>
+        <button class="close-btn" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label>Connection Mode</label>
+          <select class="styled-select" id="connectionMode">
+            <option value="netlify">Netlify Server (Recommended — Secure)</option>
+            <option value="direct">Direct Gemini API Key (For Local / Preview)</option>
+          </select>
+        </div>
+
+        <div class="field-group" id="directKeyGroup" style="display: none;">
+          <label>Your Gemini API Key (Saved only in your browser)</label>
+          <input type="password" class="field-input" id="customApiKey" placeholder="AIzaSy..." />
+        </div>
+
+        <button type="button" class="primary-btn" id="saveSettingsBtn" style="padding: 11px; font-size: 0.9rem;">
+          Save Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Tool definitions
+      const TOOLS = {
+        humanize: {
+          name: "Humanize Pro",
+          icon: "✨",
+          btnLabel: "✨ Run Humanize Pro"
+        },
+        simple: {
+          name: "Easy & Simple",
+          icon: "💡",
+          btnLabel: "💡 Simplify Text"
+        },
+        detector: {
+          name: "AI Detector",
+          icon: "🔍",
+          btnLabel: "🔍 Scan AI Probability"
+        },
+        notes: {
+          name: "Smart Notes",
+          icon: "📝",
+          btnLabel: "📝 Generate Smart Notes"
+        },
+        polish: {
+          name: "Grammar & Polish",
+          icon: "🎯",
+          btnLabel: "🎯 Polish & Fix Grammar"
+        }
+      };
+
+      // State
+      let currentMode = "humanize";
+      let currentStyle = "Natural / Casual";
+      let connectionMode = localStorage.getItem("ht_conn_mode") || "netlify";
+      let customApiKey = localStorage.getItem("ht_api_key") || "";
+
+      // DOM Elements
+      const toolCards = document.querySelectorAll(".tool-card");
+      const activeModeLabel = document.getElementById("activeModeLabel");
+      const runBtn = document.getElementById("runBtn");
+      const runBtnText = document.getElementById("runBtnText");
+      const inputText = document.getElementById("inputText");
+      const wordStats = document.getElementById("wordStats");
+      const detectedLang = document.getElementById("detectedLang");
+      const styleChips = document.querySelectorAll("#styleChips .chip");
+      const languageSelect = document.getElementById("languageSelect");
+      const strengthSelect = document.getElementById("strengthSelect");
+      const errorBox = document.getElementById("errorBox");
+      const outputCard = document.getElementById("outputCard");
+      const outputTitle = document.getElementById("outputTitle");
+      const outputText = document.getElementById("outputText");
+      const outputStats = document.getElementById("outputStats");
+      const scoreMeter = document.getElementById("scoreMeter");
+      const aiScoreText = document.getElementById("aiScoreText");
+      const humanScoreText = document.getElementById("humanScoreText");
+      const scoreFill = document.getElementById("scoreFill");
+      const toast = document.getElementById("toast");
+
+      // Theme setup
+      const savedTheme = localStorage.getItem("ht_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("ht_theme", next);
+        document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+      });
+
+      // Toast helper
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      // Tool Card Selection
+      toolCards.forEach(card => {
+        card.addEventListener("click", () => {
+          toolCards.forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          currentMode = card.dataset.mode;
+          const t = TOOLS[currentMode];
+          activeModeLabel.textContent = `${t.icon} Mode: ${t.name}`;
+          runBtnText.textContent = t.btnLabel;
+          showToast(`Selected: ${t.name}`);
+
+          // Smooth scroll to input box on mobile
+          document.getElementById("workspaceAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => inputText.focus(), 350);
+        });
+      });
+
+      // Style Chips
+      styleChips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          styleChips.forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          currentStyle = chip.dataset.style;
+        });
+      });
+
+      // Word Count & Language Auto-Detection
+      function updateStats() {
+        const val = inputText.value;
+        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+        wordStats.textContent = `${words} words • ${val.length} characters`;
+
+        if (/[\u0980-\u09FF]/.test(val)) {
+          detectedLang.textContent = "🌐 Detected: বাংলা (Bengali)";
+        } else if (/[\u0900-\u097F]/.test(val)) {
+          detectedLang.textContent = "🌐 Detected: हिन्दी (Hindi)";
+        } else if (val.trim().length > 0) {
+          detectedLang.textContent = "🌐 Detected: English / Latin";
+        } else {
+          detectedLang.textContent = "🌐 Auto-Language Match";
+        }
+      }
+      inputText.addEventListener("input", updateStats);
+
+      // Quick Action Buttons
+      document.getElementById("sampleBtn").addEventListener("click", () => {
+        inputText.value = "In today's rapidly evolving digital landscape, artificial intelligence serves as a transformative catalyst that revolutionizes how individuals approach productivity. Furthermore, it is imperative to leverage these cutting-edge tools effectively in order to unlock unprecedented efficiency.";
+        updateStats();
+        showToast("Sample text loaded!");
+      });
+
+      document.getElementById("pasteBtn").addEventListener("click", async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip) {
+            inputText.value = clip;
+            updateStats();
+            showToast("Pasted from clipboard!");
+          }
+        } catch {
+          showToast("Tap inside the box and paste manually.");
+          inputText.focus();
+        }
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        inputText.value = "";
+        updateStats();
+        outputCard.classList.remove("show");
+        errorBox.style.display = "none";
+      });
+
+      // Output Actions
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(outputText.textContent);
+          showToast("Copied to clipboard!");
+        } catch {
+          showToast("Select and copy text manually.");
+        }
+      });
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        const blob = new Blob([outputText.textContent], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `HumanTouch-${currentMode}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Downloaded!");
+      });
+
+      document.getElementById("rerunBtn").addEventListener("click", () => processText());
+
+      // Build smart prompt combining user options
+      function buildPrompt(text) {
+        const langRule = languageSelect.value === "Auto"
+          ? "Keep the exact same language as the input text."
+          : `Write the output strictly in ${languageSelect.value}.`;
+
+        const strength = strengthSelect.value;
+
+        if (currentMode === "humanize") {
+          return `Rewrite the text below so it sounds 100% natural, warm, and genuinely written by a real human. Tone: ${currentStyle}. Rewrite strength: ${strength}. Remove robotic AI phrases (like 'delve', 'tapestry', 'testament', 'in today's rapidly evolving landscape'). Vary sentence length naturally. ${langRule} Return ONLY the rewritten text.\n\nText:\n${text}`;
+        }
+        if (currentMode === "simple") {
+          return `Rewrite the text below in crystal-clear, super easy everyday language so even a beginner can understand it instantly. Tone: ${currentStyle}. ${langRule} Return ONLY the simplified text.\n\nText:\n${text}`;
+        }
+        if (currentMode === "detector") {
+          return `Analyze the text below for AI-generated writing patterns. Start your very first line with "AI Probability: XX%" (replace XX with a number 0-100). Then briefly list 2-3 specific clues found and 2 short tips to make it sound more human. ${langRule}\n\nText:\n${text}`;
+        }
+        if (currentMode === "notes") {
+          return `Convert the text below into clean, concise, well-organized study notes using bullet points and key takeaways so it is easy to memorize for exams. ${langRule}\n\nText:\n${text}`;
+        }
+        return `Fix all grammar, spelling, punctuation, and awkward phrasing in the text below while keeping the author's meaning intact. Tone: ${currentStyle}. ${langRule} Return ONLY the polished text.\n\nText:\n${text}`;
+      }
+
+      // Main Process Function
+      async function processText() {
+        const rawText = inputText.value.trim();
+        if (!rawText) {
+          errorBox.textContent = "Please paste or type some text first.";
+          errorBox.style.display = "block";
+          return;
+        }
+
+        errorBox.style.display = "none";
+        scoreMeter.classList.remove("show");
+        runBtn.disabled = true;
+        runBtn.classList.add("loading");
+        runBtnText.textContent = "Processing...";
+
+        const fullPrompt = buildPrompt(rawText);
+
+        try {
+          let finalResult = "";
+
+          if (connectionMode === "direct") {
+            if (!customApiKey) {
+              throw new Error("Direct API mode is selected, but no Gemini API key is saved in Settings.");
+            }
+            const res = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(customApiKey)}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
+              }
+            );
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || "Gemini API error.");
+            finalResult = data.candidates?.[0]?.content?.parts?.[0]?.text || "No output returned.";
+          } else {
+            // Default: Call Netlify Function
+            const res = await fetch("/.netlify/functions/humanize", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                text: rawText,
+                mode: currentMode,
+                style: currentStyle,
+                language: languageSelect.value,
+                strength: strengthSelect.value,
+                prompt: fullPrompt
+              })
+            });
+
+            const contentType = res.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+              throw new Error("Server endpoint /.netlify/functions/humanize not found. Check your Netlify function or switch to Direct API Key in Settings.");
+            }
+
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Server error occurred.");
+            finalResult = data.result || data.text || data.output || "No output returned.";
+          }
+
+          // Render Output
+          outputTitle.textContent = `${TOOLS[currentMode].icon} Result — ${TOOLS[currentMode].name}`;
+          outputText.textContent = finalResult.trim();
+          const outWords = finalResult.trim().split(/\s+/).length;
+          outputStats.textContent = `${outWords} words • ${finalResult.length} characters`;
+
+          // Show visual AI probability meter if detector mode
+          if (currentMode === "detector") {
+            const match = finalResult.match(/(\d{1,3})\s*%/);
+            if (match) {
+              const aiPct = Math.min(100, Math.max(0, parseInt(match[1], 10)));
+              const humanPct = 100 - aiPct;
+              aiScoreText.textContent = `🤖 AI Probability: ${aiPct}%`;
+              humanScoreText.textContent = `🧑 Human Score: ${humanPct}%`;
+              scoreFill.style.width = `${aiPct}%`;
+              scoreMeter.classList.add("show");
+            }
+          }
+
+          outputCard.classList.add("show");
+          outputCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+          // Save to History
+          saveHistory(TOOLS[currentMode].name, rawText, finalResult.trim());
+
+        } catch (err) {
+          errorBox.textContent = "⚠️ " + err.message;
+          errorBox.style.display = "block";
+        } finally {
+          runBtn.disabled = false;
+          runBtn.classList.remove("loading");
+          runBtnText.textContent = TOOLS[currentMode].btnLabel;
+        }
+      }
+
+      runBtn.addEventListener("click", processText);
+
+      // History Management
+      function saveHistory(toolName, input, output) {
+        const list = JSON.parse(localStorage.getItem("ht_history") || "[]");
+        list.unshift({
+          tool: toolName,
+          input,
+          output,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        localStorage.setItem("ht_history", JSON.stringify(list.slice(0, 15)));
+      }
+
+      function renderHistory() {
+        const container = document.getElementById("historyList");
+        const list = JSON.parse(localStorage.getItem("ht_history") || "[]");
+        if (!list.length) {
+          container.innerHTML = "<p style='text-align:center; padding: 20px 0;'>No history yet. Process some text to see it saved here.</p>";
+          return;
+        }
+        container.innerHTML = "";
+        list.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "history-item";
+          div.innerHTML = `
+            <div class="history-meta"><span>${item.tool}</span><span>${item.time}</span></div>
+            <div class="history-preview">${item.output.replace(/</g, "&lt;")}</div>
+          `;
+          div.addEventListener("click", () => {
+            inputText.value = item.input;
+            outputText.textContent = item.output;
+            outputTitle.textContent = `🕒 Loaded — ${item.tool}`;
+            outputCard.classList.add("show");
+            updateStats();
+            closeModal("historyModal");
+            showToast("Loaded from history!");
+          });
+          container.appendChild(div);
+        });
+      }
+
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        localStorage.removeItem("ht_history");
+        renderHistory();
+        showToast("History cleared!");
+      });
+
+      // Modals
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      document.getElementById("historyBtn").addEventListener("click", () => {
+        renderHistory();
+        openModal("historyModal");
+      });
+      document.getElementById("helpBtn").addEventListener("click", () => openModal("helpModal"));
+
+      // Settings Modal
+      const connSelect = document.getElementById("connectionMode");
+      const directKeyGroup = document.getElementById("directKeyGroup");
+      const apiKeyInput = document.getElementById("customApiKey");
+
+      function syncSettingsUI() {
+        connSelect.value = connectionMode;
+        apiKeyInput.value = customApiKey;
+        directKeyGroup.style.display = connSelect.value === "direct" ? "block" : "none";
+      }
+
+      connSelect.addEventListener("change", () => {
+        directKeyGroup.style.display = connSelect.value === "direct" ? "block" : "none";
+      });
+
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        syncSettingsUI();
+        openModal("settingsModal");
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        connectionMode = connSelect.value;
+        customApiKey = apiKeyInput.value.trim();
+        localStorage.setItem("ht_conn_mode", connectionMode);
+        localStorage.setItem("ht_api_key", customApiKey);
+        closeModal("settingsModal");
+        showToast("Settings saved!");
+      });
+
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(bg => {
+        bg.addEventListener("click", (e) => {
+          if (e.target === bg) bg.classList.remove("open");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

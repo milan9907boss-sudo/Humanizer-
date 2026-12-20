@@ -1,1430 +1,834 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HumanTouch AI PRO — AI-to-Human Writing Studio</title>
-  <style>
-    :root {
-      --bg: #070913;
-      --bg-grad: radial-gradient(circle at top center, rgba(108, 99, 255, 0.16), transparent 55%);
-      --card: #111526;
-      --card-hover: #171c33;
-      --input-bg: #0a0d1a;
-      --border: #232942;
-      --accent: #6c63ff;
-      --accent-2: #3b82f6;
-      --accent-glow: rgba(108, 99, 255, 0.25);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --success: #22c55e;
-      --danger: #f87171;
-      --warning: #fbbf24;
-    }
-
-    [data-theme="light"] {
-      --bg: #f4f6fb;
-      --bg-grad: radial-gradient(circle at top center, rgba(108, 99, 255, 0.1), transparent 55%);
-      --card: #ffffff;
-      --card-hover: #f8faff;
-      --input-bg: #f8fafc;
-      --border: #dbe2f0;
-      --accent: #5b52f5;
-      --accent-2: #2563eb;
-      --accent-glow: rgba(91, 82, 245, 0.18);
-      --text: #0f172a;
-      --muted: #64748b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg);
-      background-image: var(--bg-grad);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 50px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    /* Header */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 14, 28, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-
-    [data-theme="light"] .navbar {
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .nav-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      color: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      white-space: nowrap;
-    }
-
-    .pro-badge {
-      background: linear-gradient(135deg, #6366f1, #2563eb);
-      color: #fff;
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      height: 36px;
-      padding: 0 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
-
-    @media (max-width: 600px) {
-      .btn-label { display: none; }
-      .icon-btn { width: 36px; padding: 0; }
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 16px 0;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #a5b4fc;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    [data-theme="light"] .pill-tag {
-      color: var(--accent);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.65rem, 4.5vw, 2.55rem);
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, #818cf8, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.6;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    /* Step Headers */
-    .step-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      margin-top: 24px;
-    }
-
-    .step-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .step-badge {
-      background: var(--accent-glow);
-      color: #a5b4fc;
-      border: 1px solid rgba(108, 99, 255, 0.35);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-    }
-
-    [data-theme="light"] .step-badge {
-      color: var(--accent);
-    }
-
-    .step-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .step-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Tools Grid */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 480px) {
-      .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .tool-card:last-child:nth-child(odd) {
-        grid-column: span 2;
-      }
-    }
-
-    .tool-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      position: relative;
-      user-select: none;
-    }
-
-    .tool-card:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-      transform: translateY(-2px);
-    }
-
-    .tool-card.active {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(108, 99, 255, 0.14), var(--card));
-      box-shadow: 0 0 22px var(--accent-glow);
-    }
-
-    .tool-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(108, 99, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .tool-card h3 {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .tool-card p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    /* Workspace Card */
-    .workspace {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-    }
-
-    .input-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .active-mode-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #a5b4fc;
-    }
-
-    [data-theme="light"] .active-mode-pill {
-      color: var(--accent);
-    }
-
-    .quick-btns {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .mini-btn {
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--accent);
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 175px;
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 0.95rem;
-      line-height: 1.65;
-      resize: vertical;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .input-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .lang-indicator {
-      color: var(--success);
-      font-weight: 600;
-    }
-
-    /* Controls Grid */
-    .options-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .option-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .chip {
-      background: var(--input-bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .chip.active {
-      background: var(--accent-glow);
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    select.styled-select {
-      width: 100%;
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-
-    select.styled-select:focus {
-      border-color: var(--accent);
-    }
-
-    /* Main Action Button */
-    .cta-row {
-      margin-top: 20px;
-      display: flex;
-      gap: 10px;
-    }
-
-    .primary-btn {
-      flex: 1;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 6px 20px var(--accent-glow);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .primary-btn:active {
-      transform: scale(0.99);
-    }
-
-    .primary-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      display: none;
-    }
-
-    .primary-btn.loading .spinner {
-      display: inline-block;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Error Box */
-    .error-box {
-      margin-top: 14px;
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      color: var(--danger);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      display: none;
-    }
-
-    /* Output Section */
-    .output-card {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1.5px solid var(--accent);
-      border-radius: 18px;
-      padding: 18px;
-      display: none;
-      box-shadow: 0 0 25px var(--accent-glow);
-    }
-
-    .output-card.show {
-      display: block;
-      animation: fadeUp 0.28s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .output-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .output-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #818cf8;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* AI Score Bar (shown in detector mode) */
-    .score-meter {
-      display: none;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .score-meter.show {
-      display: block;
-    }
-
-    .score-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .score-track {
-      width: 100%;
-      height: 10px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .score-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #22c55e, #fbbf24, #ef4444);
-      transition: width 0.6s ease;
-    }
-
-    .output-content {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      white-space: pre-wrap;
-      line-height: 1.75;
-      font-size: 0.96rem;
-      color: var(--text);
-      min-height: 100px;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-header h2 {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .close-btn {
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    .modal-body {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .modal-body ol {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-body strong {
-      color: var(--text);
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .field-input {
-      width: 100%;
-      background: var(--input-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .field-input:focus {
-      border-color: var(--accent);
-    }
-
-    .history-item {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .history-item:hover {
-      border-color: var(--accent);
-    }
-
-    .history-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: #818cf8;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .history-preview {
-      font-size: 0.83rem;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HumanTouch AI PRO — AI-to-Human Writing Studio</title>
+​<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+​<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+},
+colors: {
+brand: {
+500: '#6c63ff',
+600: '#5b52f5',
+700: '#4f46e5',
+},
+surface: {
+950: '#070913',
+900: '#0d101d',
+800: '#131728',
+700: '#1d233a',
+}
+}
+}
+}
+};
+</script>
 </head>
-<body>
-
-  <!-- Navigation Bar -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="brand-icon">✨</div>
-        <div class="brand-text">
-          <div class="brand-title">HumanTouch AI <span class="pro-badge">PRO</span></div>
-          <div class="brand-sub">AI-to-Human Writing Studio</div>
-        </div>
-      </div>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="historyBtn" title="History">
-          <span>🕒</span><span class="btn-label">History</span>
-        </button>
-        <button class="icon-btn" id="themeBtn" title="Switch Theme">
-          <span id="themeIcon">☀️</span>
-        </button>
-        <button class="icon-btn" id="helpBtn" title="How to Use">
-          <span>❓</span><span class="btn-label">How to Use</span>
-        </button>
-        <button class="icon-btn" id="settingsBtn" title="Settings">
-          <span>⚙️</span><span class="btn-label">Settings</span><span class="status-dot" id="apiStatusDot"></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="pill-tag">✨ 5 Pro Tools • 60+ Languages • Unlimited Words</div>
-      <h1>Transform Robotic AI Text Into <span>Natural Human Writing</span></h1>
-      <p>Free, fast, and private writing studio for students, bloggers, and creators. Follow 3 simple steps below to humanize, simplify, polish, or scan any text.</p>
-    </section>
-
-    <!-- STEP 1: Choose Tool -->
-    <div class="step-row">
-      <div class="step-left">
-        <span class="step-badge">STEP 1</span>
-        <span class="step-title">Choose a Tool</span>
-      </div>
-      <span class="step-hint">Tap any card to switch mode</span>
-    </div>
-
-    <section class="tools-grid" id="toolsGrid">
-      <div class="tool-card active" data-mode="humanize">
-        <div class="tool-icon">✨</div>
-        <h3>Humanize Pro</h3>
-        <p>Remove AI clichés & robotic rhythm naturally.</p>
-      </div>
-
-      <div class="tool-card" data-mode="simple">
-        <div class="tool-icon">💡</div>
-        <h3>Easy & Simple</h3>
-        <p>Rewrite in crystal-clear everyday language.</p>
-      </div>
-
-      <div class="tool-card" data-mode="detector">
-        <div class="tool-icon">🔍</div>
-        <h3>AI Detector</h3>
-        <p>Scan AI probability score & actionable tips.</p>
-      </div>
-
-      <div class="tool-card" data-mode="notes">
-        <div class="tool-icon">📝</div>
-        <h3>Smart Notes</h3>
-        <p>Turn long paragraphs into structured study notes.</p>
-      </div>
-
-      <div class="tool-card" data-mode="polish">
-        <div class="tool-icon">🎯</div>
-        <h3>Grammar & Polish</h3>
-        <p>Fix grammar mistakes & boost clarity smoothly.</p>
-      </div>
-    </section>
-
-    <!-- STEP 2: Input Workspace -->
-    <div class="step-row" id="workspaceAnchor">
-      <div class="step-left">
-        <span class="step-badge">STEP 2</span>
-        <span class="step-title">Paste Your Text</span>
-      </div>
-      <span class="step-hint">English, বাংলা, हिन्दी & 60+</span>
-    </div>
-
-    <section class="workspace">
-      <div class="input-toolbar">
-        <div class="active-mode-pill" id="activeModeLabel">✨ Mode: Humanize Pro</div>
-        <div class="quick-btns">
-          <button type="button" class="mini-btn" id="sampleBtn">⚡ Try Sample</button>
-          <button type="button" class="mini-btn" id="pasteBtn">📋 Paste</button>
-          <button type="button" class="mini-btn" id="clearBtn">🗑️ Clear</button>
-        </div>
-      </div>
-
-      <textarea id="inputText" placeholder="Paste your AI-generated essay, assignment, YouTube script, or blog post here... (English, বাংলা, हिन्दी supported)"></textarea>
-
-      <div class="input-footer">
-        <span id="wordStats">0 words • 0 characters</span>
-        <span class="lang-indicator" id="detectedLang">🌐 Auto-Language Match</span>
-      </div>
-
-      <!-- Options -->
-      <div class="options-section" id="optionsSection">
-        <div class="option-group">
-          <label>Writing Style / Tone</label>
-          <div class="chip-row" id="styleChips">
-            <button type="button" class="chip active" data-style="Natural / Casual">Natural / Casual</button>
-            <button type="button" class="chip" data-style="Academic / Assignment">Academic</button>
-            <button type="button" class="chip" data-style="Professional">Professional</button>
-            <button type="button" class="chip" data-style="Storytelling">Storytelling</button>
-          </div>
-        </div>
-
-        <div class="option-group">
-          <label>Output Language</label>
-          <select class="styled-select" id="languageSelect">
-            <option value="Auto">Auto-Match Input Language</option>
-            <option value="English">English</option>
-            <option value="Bengali">বাংলা (Bengali)</option>
-            <option value="Hindi">हिन्दी (Hindi)</option>
-          </select>
-        </div>
-
-        <div class="option-group">
-          <label>Humanize Strength</label>
-          <select class="styled-select" id="strengthSelect">
-            <option value="Balanced">Balanced (Recommended)</option>
-            <option value="Light">Light Touch (Keep original structure)</option>
-            <option value="Deep">Deep Rewrite (Maximum human flow)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="cta-row">
-        <button type="button" class="primary-btn" id="runBtn">
-          <span class="spinner"></span>
-          <span id="runBtnText">✨ Run Humanize Pro</span>
-        </button>
-      </div>
-
-      <div class="error-box" id="errorBox"></div>
-    </section>
-
-    <!-- STEP 3: Output -->
-    <section class="output-card" id="outputCard">
-      <div class="output-top">
-        <div class="output-title" id="outputTitle">✅ Result — Humanize Pro</div>
-        <div class="quick-btns">
-          <button type="button" class="mini-btn" id="copyBtn">📋 Copy</button>
-          <button type="button" class="mini-btn" id="rerunBtn">🔄 Re-run</button>
-          <button type="button" class="mini-btn" id="downloadBtn">⬇️ Save .txt</button>
-        </div>
-      </div>
-
-      <div class="score-meter" id="scoreMeter">
-        <div class="score-labels">
-          <span id="aiScoreText">AI Probability: --%</span>
-          <span id="humanScoreText">Human Feel: --%</span>
-        </div>
-        <div class="score-track">
-          <div class="score-fill" id="scoreFill"></div>
-        </div>
-      </div>
-
-      <div class="output-content" id="outputText"></div>
-      <div class="input-footer" style="margin-top: 10px;">
-        <span id="outputStats">0 words</span>
-        <span style="color: var(--muted);">Processed via Gemini AI</span>
-      </div>
-    </section>
-  </main>
-
-  <!-- History Modal -->
-  <div class="modal-backdrop" id="historyModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>🕒 Recent History</h2>
-        <button class="close-btn" data-close="historyModal">✕</button>
-      </div>
-      <div class="modal-body" id="historyList"></div>
-      <div style="margin-top: 12px; text-align: right;">
-        <button class="mini-btn" id="clearHistoryBtn" style="color: var(--danger);">Clear All History</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Help Modal -->
-  <div class="modal-backdrop" id="helpModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>❓ How to Use HumanTouch AI</h2>
-        <button class="close-btn" data-close="helpModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <ol>
-          <li><strong>Step 1 — Pick a Tool:</strong> Tap Humanize Pro, Easy & Simple, AI Detector, Smart Notes, or Grammar & Polish.</li>
-          <li><strong>Step 2 — Paste Text & Style:</strong> Paste your English, Bengali, or Hindi text. Choose your preferred tone and language.</li>
-          <li><strong>Step 3 — Generate & Copy:</strong> Tap the Run button. Your result will appear in seconds ready to copy or download.</li>
-          <li><strong>Server / API Settings:</strong> By default, the app uses your secure Netlify backend (<code>GEMINI_API_KEY</code>). You can also switch to Direct API Key mode in Settings for offline/local testing.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>⚙️ App Settings</h2>
-        <button class="close-btn" data-close="settingsModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="field-group">
-          <label>Connection Mode</label>
-          <select class="styled-select" id="connectionMode">
-            <option value="netlify">Netlify Server (Recommended — Secure)</option>
-            <option value="direct">Direct Gemini API Key (For Local / Preview)</option>
-          </select>
-        </div>
-
-        <div class="field-group" id="directKeyGroup" style="display: none;">
-          <label>Your Gemini API Key (Saved only in your browser)</label>
-          <input type="password" class="field-input" id="customApiKey" placeholder="AIzaSy..." />
-        </div>
-
-        <button type="button" class="primary-btn" id="saveSettingsBtn" style="padding: 11px; font-size: 0.9rem;">
-          Save Settings
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">Copied!</div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Tool definitions
-      const TOOLS = {
-        humanize: {
-          name: "Humanize Pro",
-          icon: "✨",
-          btnLabel: "✨ Run Humanize Pro"
-        },
-        simple: {
-          name: "Easy & Simple",
-          icon: "💡",
-          btnLabel: "💡 Simplify Text"
-        },
-        detector: {
-          name: "AI Detector",
-          icon: "🔍",
-          btnLabel: "🔍 Scan AI Probability"
-        },
-        notes: {
-          name: "Smart Notes",
-          icon: "📝",
-          btnLabel: "📝 Generate Smart Notes"
-        },
-        polish: {
-          name: "Grammar & Polish",
-          icon: "🎯",
-          btnLabel: "🎯 Polish & Fix Grammar"
-        }
-      };
-
-      // State
-      let currentMode = "humanize";
-      let currentStyle = "Natural / Casual";
-      let connectionMode = localStorage.getItem("ht_conn_mode") || "netlify";
-      let customApiKey = localStorage.getItem("ht_api_key") || "";
-
-      // DOM Elements
-      const toolCards = document.querySelectorAll(".tool-card");
-      const activeModeLabel = document.getElementById("activeModeLabel");
-      const runBtn = document.getElementById("runBtn");
-      const runBtnText = document.getElementById("runBtnText");
-      const inputText = document.getElementById("inputText");
-      const wordStats = document.getElementById("wordStats");
-      const detectedLang = document.getElementById("detectedLang");
-      const styleChips = document.querySelectorAll("#styleChips .chip");
-      const languageSelect = document.getElementById("languageSelect");
-      const strengthSelect = document.getElementById("strengthSelect");
-      const errorBox = document.getElementById("errorBox");
-      const outputCard = document.getElementById("outputCard");
-      const outputTitle = document.getElementById("outputTitle");
-      const outputText = document.getElementById("outputText");
-      const outputStats = document.getElementById("outputStats");
-      const scoreMeter = document.getElementById("scoreMeter");
-      const aiScoreText = document.getElementById("aiScoreText");
-      const humanScoreText = document.getElementById("humanScoreText");
-      const scoreFill = document.getElementById("scoreFill");
-      const toast = document.getElementById("toast");
-
-      // Theme setup
-      const savedTheme = localStorage.getItem("ht_theme") || "dark";
-      document.documentElement.setAttribute("data-theme", savedTheme);
-      document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
-
-      document.getElementById("themeBtn").addEventListener("click", () => {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("ht_theme", next);
-        document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
-      });
-
-      // Toast helper
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2000);
-      }
-
-      // Tool Card Selection
-      toolCards.forEach(card => {
-        card.addEventListener("click", () => {
-          toolCards.forEach(c => c.classList.remove("active"));
-          card.classList.add("active");
-          currentMode = card.dataset.mode;
-          const t = TOOLS[currentMode];
-          activeModeLabel.textContent = `${t.icon} Mode: ${t.name}`;
-          runBtnText.textContent = t.btnLabel;
-          showToast(`Selected: ${t.name}`);
-
-          // Smooth scroll to input box on mobile
-          document.getElementById("workspaceAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
-          setTimeout(() => inputText.focus(), 350);
-        });
-      });
-
-      // Style Chips
-      styleChips.forEach(chip => {
-        chip.addEventListener("click", () => {
-          styleChips.forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-          currentStyle = chip.dataset.style;
-        });
-      });
-
-      // Word Count & Language Auto-Detection
-      function updateStats() {
-        const val = inputText.value;
-        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
-        wordStats.textContent = `${words} words • ${val.length} characters`;
-
-        if (/[\u0980-\u09FF]/.test(val)) {
-          detectedLang.textContent = "🌐 Detected: বাংলা (Bengali)";
-        } else if (/[\u0900-\u097F]/.test(val)) {
-          detectedLang.textContent = "🌐 Detected: हिन्दी (Hindi)";
-        } else if (val.trim().length > 0) {
-          detectedLang.textContent = "🌐 Detected: English / Latin";
-        } else {
-          detectedLang.textContent = "🌐 Auto-Language Match";
-        }
-      }
-      inputText.addEventListener("input", updateStats);
-
-      // Quick Action Buttons
-      document.getElementById("sampleBtn").addEventListener("click", () => {
-        inputText.value = "In today's rapidly evolving digital landscape, artificial intelligence serves as a transformative catalyst that revolutionizes how individuals approach productivity. Furthermore, it is imperative to leverage these cutting-edge tools effectively in order to unlock unprecedented efficiency.";
-        updateStats();
-        showToast("Sample text loaded!");
-      });
-
-      document.getElementById("pasteBtn").addEventListener("click", async () => {
-        try {
-          const clip = await navigator.clipboard.readText();
-          if (clip) {
-            inputText.value = clip;
-            updateStats();
-            showToast("Pasted from clipboard!");
-          }
-        } catch {
-          showToast("Tap inside the box and paste manually.");
-          inputText.focus();
-        }
-      });
-
-      document.getElementById("clearBtn").addEventListener("click", () => {
-        inputText.value = "";
-        updateStats();
-        outputCard.classList.remove("show");
-        errorBox.style.display = "none";
-      });
-
-      // Output Actions
-      document.getElementById("copyBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(outputText.textContent);
-          showToast("Copied to clipboard!");
-        } catch {
-          showToast("Select and copy text manually.");
-        }
-      });
-
-      document.getElementById("downloadBtn").addEventListener("click", () => {
-        const blob = new Blob([outputText.textContent], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `HumanTouch-${currentMode}.txt`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Downloaded!");
-      });
-
-      document.getElementById("rerunBtn").addEventListener("click", () => processText());
-
-      // Build smart prompt combining user options
-      function buildPrompt(text) {
-        const langRule = languageSelect.value === "Auto"
-          ? "Keep the exact same language as the input text."
-          : `Write the output strictly in ${languageSelect.value}.`;
-
-        const strength = strengthSelect.value;
-
-        if (currentMode === "humanize") {
-          return `Rewrite the text below so it sounds 100% natural, warm, and genuinely written by a real human. Tone: ${currentStyle}. Rewrite strength: ${strength}. Remove robotic AI phrases (like 'delve', 'tapestry', 'testament', 'in today's rapidly evolving landscape'). Vary sentence length naturally. ${langRule} Return ONLY the rewritten text.\n\nText:\n${text}`;
-        }
-        if (currentMode === "simple") {
-          return `Rewrite the text below in crystal-clear, super easy everyday language so even a beginner can understand it instantly. Tone: ${currentStyle}. ${langRule} Return ONLY the simplified text.\n\nText:\n${text}`;
-        }
-        if (currentMode === "detector") {
-          return `Analyze the text below for AI-generated writing patterns. Start your very first line with "AI Probability: XX%" (replace XX with a number 0-100). Then briefly list 2-3 specific clues found and 2 short tips to make it sound more human. ${langRule}\n\nText:\n${text}`;
-        }
-        if (currentMode === "notes") {
-          return `Convert the text below into clean, concise, well-organized study notes using bullet points and key takeaways so it is easy to memorize for exams. ${langRule}\n\nText:\n${text}`;
-        }
-        return `Fix all grammar, spelling, punctuation, and awkward phrasing in the text below while keeping the author's meaning intact. Tone: ${currentStyle}. ${langRule} Return ONLY the polished text.\n\nText:\n${text}`;
-      }
-
-      // Main Process Function
-      async function processText() {
-        const rawText = inputText.value.trim();
-        if (!rawText) {
-          errorBox.textContent = "Please paste or type some text first.";
-          errorBox.style.display = "block";
-          return;
-        }
-
-        errorBox.style.display = "none";
-        scoreMeter.classList.remove("show");
-        runBtn.disabled = true;
-        runBtn.classList.add("loading");
-        runBtnText.textContent = "Processing...";
-
-        const fullPrompt = buildPrompt(rawText);
-
-        try {
-          let finalResult = "";
-
-          if (connectionMode === "direct") {
-            if (!customApiKey) {
-              throw new Error("Direct API mode is selected, but no Gemini API key is saved in Settings.");
-            }
-            const res = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(customApiKey)}`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
-              }
-            );
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message || "Gemini API error.");
-            finalResult = data.candidates?.[0]?.content?.parts?.[0]?.text || "No output returned.";
-          } else {
-            // Default: Call Netlify Function
-            const res = await fetch("/.netlify/functions/humanize", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                text: rawText,
-                mode: currentMode,
-                style: currentStyle,
-                language: languageSelect.value,
-                strength: strengthSelect.value,
-                prompt: fullPrompt
-              })
-            });
-
-            const contentType = res.headers.get("content-type") || "";
-            if (!contentType.includes("application/json")) {
-              throw new Error("Server endpoint /.netlify/functions/humanize not found. Check your Netlify function or switch to Direct API Key in Settings.");
-            }
-
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || "Server error occurred.");
-            finalResult = data.result || data.text || data.output || "No output returned.";
-          }
-
-          // Render Output
-          outputTitle.textContent = `${TOOLS[currentMode].icon} Result — ${TOOLS[currentMode].name}`;
-          outputText.textContent = finalResult.trim();
-          const outWords = finalResult.trim().split(/\s+/).length;
-          outputStats.textContent = `${outWords} words • ${finalResult.length} characters`;
-
-          // Show visual AI probability meter if detector mode
-          if (currentMode === "detector") {
-            const match = finalResult.match(/(\d{1,3})\s*%/);
-            if (match) {
-              const aiPct = Math.min(100, Math.max(0, parseInt(match[1], 10)));
-              const humanPct = 100 - aiPct;
-              aiScoreText.textContent = `🤖 AI Probability: ${aiPct}%`;
-              humanScoreText.textContent = `🧑 Human Score: ${humanPct}%`;
-              scoreFill.style.width = `${aiPct}%`;
-              scoreMeter.classList.add("show");
-            }
-          }
-
-          outputCard.classList.add("show");
-          outputCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-          // Save to History
-          saveHistory(TOOLS[currentMode].name, rawText, finalResult.trim());
-
-        } catch (err) {
-          errorBox.textContent = "⚠️ " + err.message;
-          errorBox.style.display = "block";
-        } finally {
-          runBtn.disabled = false;
-          runBtn.classList.remove("loading");
-          runBtnText.textContent = TOOLS[currentMode].btnLabel;
-        }
-      }
-
-      runBtn.addEventListener("click", processText);
-
-      // History Management
-      function saveHistory(toolName, input, output) {
-        const list = JSON.parse(localStorage.getItem("ht_history") || "[]");
-        list.unshift({
-          tool: toolName,
-          input,
-          output,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        });
-        localStorage.setItem("ht_history", JSON.stringify(list.slice(0, 15)));
-      }
-
-      function renderHistory() {
-        const container = document.getElementById("historyList");
-        const list = JSON.parse(localStorage.getItem("ht_history") || "[]");
-        if (!list.length) {
-          container.innerHTML = "<p style='text-align:center; padding: 20px 0;'>No history yet. Process some text to see it saved here.</p>";
-          return;
-        }
-        container.innerHTML = "";
-        list.forEach(item => {
-          const div = document.createElement("div");
-          div.className = "history-item";
-          div.innerHTML = `
-            <div class="history-meta"><span>${item.tool}</span><span>${item.time}</span></div>
-            <div class="history-preview">${item.output.replace(/</g, "&lt;")}</div>
-          `;
-          div.addEventListener("click", () => {
-            inputText.value = item.input;
-            outputText.textContent = item.output;
-            outputTitle.textContent = `🕒 Loaded — ${item.tool}`;
-            outputCard.classList.add("show");
-            updateStats();
-            closeModal("historyModal");
-            showToast("Loaded from history!");
-          });
-          container.appendChild(div);
-        });
-      }
-
-      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
-        localStorage.removeItem("ht_history");
-        renderHistory();
-        showToast("History cleared!");
-      });
-
-      // Modals
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
-      }
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
-      }
-
-      document.getElementById("historyBtn").addEventListener("click", () => {
-        renderHistory();
-        openModal("historyModal");
-      });
-      document.getElementById("helpBtn").addEventListener("click", () => openModal("helpModal"));
-
-      // Settings Modal
-      const connSelect = document.getElementById("connectionMode");
-      const directKeyGroup = document.getElementById("directKeyGroup");
-      const apiKeyInput = document.getElementById("customApiKey");
-
-      function syncSettingsUI() {
-        connSelect.value = connectionMode;
-        apiKeyInput.value = customApiKey;
-        directKeyGroup.style.display = connSelect.value === "direct" ? "block" : "none";
-      }
-
-      connSelect.addEventListener("change", () => {
-        directKeyGroup.style.display = connSelect.value === "direct" ? "block" : "none";
-      });
-
-      document.getElementById("settingsBtn").addEventListener("click", () => {
-        syncSettingsUI();
-        openModal("settingsModal");
-      });
-
-      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-        connectionMode = connSelect.value;
-        customApiKey = apiKeyInput.value.trim();
-        localStorage.setItem("ht_conn_mode", connectionMode);
-        localStorage.setItem("ht_api_key", customApiKey);
-        closeModal("settingsModal");
-        showToast("Settings saved!");
-      });
-
-      document.querySelectorAll("[data-close]").forEach(btn => {
-        btn.addEventListener("click", () => closeModal(btn.dataset.close));
-      });
-
-      document.querySelectorAll(".modal-backdrop").forEach(bg => {
-        bg.addEventListener("click", (e) => {
-          if (e.target === bg) bg.classList.remove("open");
-        });
-      });
-    });
-  </script>
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-surface-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200 overflow-x-hidden">
+​<!-- Decorative Ambient Background Glow -->
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[90vw] max-w-3xl h-72 rounded-full bg-indigo-500/15 dark:bg-indigo-500/20 blur-3xl"></div>
+</div>
+​<!-- Sticky Navigation Bar -->
+<header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-surface-950/80 border-b border-slate-200 dark:border-slate-800/80">
+<div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+<!-- Brand Identity -->
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-white text-lg shadow-lg shadow-indigo-500/25 shrink-0">
+✨
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-extrabold text-base sm:text-lg tracking-tight truncate">HumanTouch AI</span>
+<span class="px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-gradient-to-r from-indigo-500 to-blue-600 text-white shrink-0">
+PRO
+</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Powered by Gemini 3.0 Flash</p>
+</div>
+</div>
+​<!-- Navigation Action Buttons -->
+<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+<button id="historyBtn" type="button" title="History"
+class="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-800 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700/80 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+<span>🕒</span>
+<span class="hidden sm:inline">History</span>
+</button>
+​<button id="themeBtn" type="button" title="Toggle Dark/Light Theme"
+class="h-10 w-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-800 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700/80 text-sm flex items-center justify-center transition">
+<span id="themeIcon">☀️</span>
+</button>
+​<button id="helpBtn" type="button" title="How to Use & Support"
+class="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-800 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700/80 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+<span>❓</span>
+<span class="hidden sm:inline">Help</span>
+</button>
+​<button id="settingsBtn" type="button" title="API Key & Settings"
+class="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-surface-800 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700/80 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+<span>⚙️</span>
+<span class="hidden sm:inline">API Key</span>
+<span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+</button>
+</div>
+</div>
+</header>
+​<!-- Main Content Container -->
+<main class="max-w-5xl mx-auto px-4 pt-7 pb-12">
+​<!-- Hero Section -->
+<section class="text-center max-w-2xl mx-auto mb-8">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-surface-800 dark:text-indigo-300 dark:border-slate-700/80 mb-4">
+<span>✨ 5 Pro Tools • Gemini 3.0 Flash • 60+ Languages</span>
+</div>
+<h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+Transform Robotic AI Text Into
+<span class="bg-gradient-to-r from-indigo-500 via-blue-500 to-sky-400 bg-clip-text text-transparent">
+Natural Human Writing
+</span>
+</h1>
+<p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+Free, fast, and private writing studio for students, bloggers, and creators. Follow 3 simple steps below to humanize, simplify, polish, or scan any text.
+</p>
+</section>
+​<!-- API Key Setup Notice (auto-hides once key is saved) -->
+<div id="apiNoticeBanner" class="hidden mb-6 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 flex flex-wrap items-center justify-between gap-3">
+<div class="text-xs sm:text-sm text-amber-700 dark:text-amber-300 font-medium">
+🔑 Add your <strong>Gemini API Key</strong> once to activate <strong>Gemini 3.0 Flash</strong>.
+</div>
+<button id="bannerOpenSettingsBtn" type="button"
+class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs transition shrink-0">
+Add API Key
+</button>
+</div>
+​<!-- STEP 1: Choose Tool -->
+<div class="flex items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2.5">
+<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+STEP 1
+</span>
+<h2 class="font-bold text-base sm:text-lg">Choose a Tool</h2>
+</div>
+<span class="text-xs text-slate-500 dark:text-slate-400">Tap any card to switch</span>
+</div>
+​<section id="toolsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+<!-- Tool Card 1: Humanize Pro -->
+<button type="button" data-mode="humanize"
+class="tool-card active text-left p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/35 shadow-md shadow-indigo-500/10 transition-all duration-200 flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center text-xl">✨</div>
+<h3 class="font-bold text-sm sm:text-base">Humanize Pro</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Remove AI clichés & robotic rhythm naturally.</p>
+</button>
+​<!-- Tool Card 2: Easy & Simple -->
+<button type="button" data-mode="simple"
+class="tool-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-800 hover:border-indigo-400 dark:hover:border-indigo-500/70 transition-all duration-200 flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center text-xl">💡</div>
+<h3 class="font-bold text-sm sm:text-base">Easy & Simple</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Rewrite in crystal-clear everyday language.</p>
+</button>
+​<!-- Tool Card 3: AI Detector -->
+<button type="button" data-mode="detector"
+class="tool-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-800 hover:border-indigo-400 dark:hover:border-indigo-500/70 transition-all duration-200 flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center text-xl">🔍</div>
+<h3 class="font-bold text-sm sm:text-base">AI Detector</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Scan AI probability score & actionable tips.</p>
+</button>
+​<!-- Tool Card 4: Smart Notes -->
+<button type="button" data-mode="notes"
+class="tool-card text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-800 hover:border-indigo-400 dark:hover:border-indigo-500/70 transition-all duration-200 flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-xl">📝</div>
+<h3 class="font-bold text-sm sm:text-base">Smart Notes</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Turn long text into crisp study notes.</p>
+</button>
+​<!-- Tool Card 5: Grammar & Polish -->
+<button type="button" data-mode="polish"
+class="tool-card col-span-2 sm:col-span-1 text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-800 hover:border-indigo-400 dark:hover:border-indigo-500/70 transition-all duration-200 flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center text-xl">🎯</div>
+<h3 class="font-bold text-sm sm:text-base">Grammar & Polish</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Fix mistakes & boost writing flow smoothly.</p>
+</button>
+</section>
+​<!-- STEP 2: Input Workspace -->
+<div id="workspaceAnchor" class="flex items-center justify-between gap-2 mb-3 scroll-mt-20">
+<div class="flex items-center gap-2.5">
+<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+STEP 2
+</span>
+<h2 class="font-bold text-base sm:text-lg">Paste Your Text</h2>
+</div>
+<span class="text-xs text-slate-500 dark:text-slate-400">English, বাংলা, हिन्दी & 60+</span>
+</div>
+​<section class="rounded-2xl bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-lg shadow-slate-900/5 dark:shadow-black/30">
+<!-- Input Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div id="activeModeLabel" class="text-sm font-bold text-indigo-600 dark:text-indigo-300">
+✨ Mode: Humanize Pro
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button id="sampleBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-surface-900 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700 transition">
+⚡ Try Sample
+</button>
+<button id="pasteBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-surface-900 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700 transition">
+📋 Paste
+</button>
+<button id="clearBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-red-50 hover:text-red-600 dark:bg-surface-900 dark:hover:bg-red-950/40 dark:hover:text-red-400 border border-slate-200 dark:border-slate-700 transition">
+🗑️ Clear
+</button>
+</div>
+</div>
+​<!-- Text Input Area -->
+<textarea id="inputText" rows="6"
+placeholder="Paste your AI-generated essay, assignment, YouTube script, or blog post here... (English, বাংলা, हिन्दी supported)"
+class="w-full rounded-xl bg-slate-50 dark:bg-surface-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none p-4 text-sm sm:text-base leading-relaxed resize-y transition"></textarea>
+​<!-- Live Counters & Language Detection -->
+<div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs text-slate-500 dark:text-slate-400">
+<span id="wordStats">0 words • 0 characters</span>
+<span id="detectedLang" class="font-semibold text-emerald-600 dark:text-emerald-400">🌐 Auto-Language Match</span>
+</div>
+​<!-- Customization Controls -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-slate-200 dark:border-slate-700/70">
+<!-- Tone Chips -->
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+Writing Style / Tone
+</label>
+<div id="styleChips" class="flex flex-wrap gap-1.5">
+<button type="button" data-style="Natural / Casual"
+class="style-chip active px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-200 transition">
+Natural / Casual
+</button>
+<button type="button" data-style="Academic / Assignment"
+class="style-chip px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-surface-900 text-slate-600 dark:text-slate-400 transition">
+Academic
+</button>
+<button type="button" data-style="Professional"
+class="style-chip px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-surface-900 text-slate-600 dark:text-slate-400 transition">
+Professional
+</button>
+<button type="button" data-style="Storytelling"
+class="style-chip px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-surface-900 text-slate-600 dark:text-slate-400 transition">
+Storytelling
+</button>
+</div>
+</div>
+​<!-- Output Language Dropdown -->
+<div>
+<label for="languageSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+Output Language
+</label>
+<select id="languageSelect"
+class="w-full h-11 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-surface-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none">
+<option value="Auto">Auto-Match Input Language</option>
+<option value="English">English</option>
+<option value="Bengali">বাংলা (Bengali)</option>
+<option value="Hindi">हिन्दी (Hindi)</option>
+</select>
+</div>
+​<!-- Rewrite Strength Dropdown -->
+<div>
+<label for="strengthSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+Humanize Strength
+</label>
+<select id="strengthSelect"
+class="w-full h-11 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-surface-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 outline-none">
+<option value="Balanced">Balanced (Recommended)</option>
+<option value="Light">Light Touch (Keep structure)</option>
+<option value="Deep">Deep Rewrite (Maximum human flow)</option>
+</select>
+</div>
+</div>
+​<!-- Primary Run Button -->
+<div class="mt-5">
+<button id="runBtn" type="button"
+class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-500 to-blue-600 hover:from-brand-600 hover:to-blue-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2.5 transition disabled:opacity-60 disabled:cursor-not-allowed">
+<svg id="runSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+</svg>
+<span id="runBtnText">✨ Run Humanize Pro</span>
+</button>
+</div>
+​<!-- Inline Error Message Box -->
+<div id="errorBox" class="hidden mt-4 p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 text-red-600 dark:text-red-400 text-xs sm:text-sm leading-relaxed"></div>
+</section>
+​<!-- STEP 3: Result Output Card -->
+<section id="outputCard" class="hidden mt-6 rounded-2xl bg-white dark:bg-surface-800 border-2 border-indigo-500 p-4 sm:p-5 shadow-xl shadow-indigo-500/10">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200 dark:border-slate-700/80">
+<h3 id="outputTitle" class="font-extrabold text-sm sm:text-base text-indigo-600 dark:text-indigo-300">
+✨ Result — Humanize Pro
+</h3>
+<div class="flex flex-wrap items-center gap-2">
+<button id="copyBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-200 border border-indigo-500/30 transition">
+📋 Copy
+</button>
+<button id="rerunBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-surface-900 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700 transition">
+🔄 Re-run
+</button>
+<button id="downloadBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-surface-900 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700 transition">
+⬇️ Save .txt
+</button>
+</div>
+</div>
+​<!-- AI Detector Visual Progress Meter -->
+<div id="scoreMeter" class="hidden mb-4 p-3.5 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700/80">
+<div class="flex justify-between text-xs sm:text-sm font-bold mb-2">
+<span id="aiScoreText">🤖 AI Probability: --%</span>
+<span id="humanScoreText">🧑 Human Score: --%</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+<div id="scoreFill" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-all duration-500"></div>
+</div>
+</div>
+​<!-- Generated Text Output -->
+<div id="outputText" class="rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700/80 p-4 whitespace-pre-wrap text-sm sm:text-base leading-relaxed min-h-[110px]"></div>
+​<div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-500 dark:text-slate-400">
+<span id="outputStats">0 words</span>
+<span id="modelFooterLabel">Processed via Gemini 3.0 Flash</span>
+</div>
+</section>
+​<!-- Footer with Contact Gmail -->
+<footer class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800/90 text-center">
+<div class="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-surface-800/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+<span class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+📩 Support & Feedback:
+</span>
+<a href="mailto:milandhoka5@gmail.com"
+class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline break-all">
+milandhoka5@gmail.com
+</a>
+<button id="copyEmailBtn" type="button"
+class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-surface-900 dark:hover:bg-surface-700 border border-slate-200 dark:border-slate-700 transition">
+Copy Email
+</button>
+</div>
+<p class="mt-3 text-xs text-slate-500 dark:text-slate-500">
+© 2026 HumanTouch AI PRO • All rights reserved.
+</p>
+</footer>
+</main>
+​<!-- History Modal -->
+<div id="historyModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
+<h2 class="font-extrabold text-base">🕒 Recent History</h2>
+<button type="button" data-close="historyModal"
+class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm">
+✕
+</button>
+</div>
+<div id="historyList" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400"></div>
+<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-right">
+<button id="clearHistoryBtn" type="button"
+class="px-3 py-2 rounded-xl text-xs font-semibold text-red-500 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 transition">
+Clear All History
+</button>
+</div>
+</div>
+</div>
+​<!-- How to Use & Support Modal -->
+<div id="helpModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
+<h2 class="font-extrabold text-base">❓ How to Use & Support</h2>
+<button type="button" data-close="helpModal"
+class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm">
+✕
+</button>
+</div>
+<ol class="list-decimal pl-5 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+<li><strong class="text-slate-900 dark:text-white">Add API Key:</strong> Tap Settings (⚙️) and paste your free Google AI Studio API Key.</li>
+<li><strong class="text-slate-900 dark:text-white">Pick a Tool:</strong> Tap Humanize Pro, Easy & Simple, AI Detector, Smart Notes, or Grammar & Polish.</li>
+<li><strong class="text-slate-900 dark:text-white">Paste Your Text:</strong> Enter text in English, বাংলা, or हिन्दी and pick your writing tone.</li>
+<li><strong class="text-slate-900 dark:text-white">Generate & Copy:</strong> Tap the Run button and copy or save your result instantly using Gemini 3.0 Flash.</li>
+</ol>
+<div class="mt-5 p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-xs sm:text-sm">
+<p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">Need help or found a bug?</p>
+<p class="text-slate-600 dark:text-slate-300">
+Email us anytime at
+<a href="mailto:milandhoka5@gmail.com" class="font-bold text-indigo-600 dark:text-indigo-400 underline">
+milandhoka5@gmail.com
+</a>
+</p>
+</div>
+</div>
+</div>
+​<!-- Settings & Gemini 3.0 Flash API Key Modal -->
+<div id="settingsModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
+<h2 class="font-extrabold text-base">⚙️ Gemini 3.0 Flash API Settings</h2>
+<button type="button" data-close="settingsModal"
+class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm">
+✕
+</button>
+</div>
+​<div class="space-y-4">
+<div>
+<label for="modelSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+AI Model
+</label>
+<select id="modelSelect"
+class="w-full h-11 px-3 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-surface-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500">
+<option value="gemini-3-flash-preview">Gemini 3.0 Flash (Recommended)</option>
+<option value="gemini-3.6-flash">Gemini 3.6 Flash (Stable)</option>
+<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra Fast)</option>
+</select>
+</div>
+​<div>
+<label for="customApiKey" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+Gemini API Key
+</label>
+<input id="customApiKey" type="password" placeholder="Paste your AIzaSy... API Key here"
+class="w-full h-11 px-3 rounded-xl text-sm bg-slate-50 dark:bg-surface-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 outline-none focus:border-indigo-500" />
+<p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+Get your free key from <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener" class="text-indigo-500 underline">Google AI Studio</a>. Stored privately in your browser.
+</p>
+</div>
+​<button id="saveSettingsBtn" type="button"
+class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-500 to-blue-600 text-white font-bold text-sm shadow-md transition hover:opacity-95">
+Save API Key & Model
+</button>
+​<div class="pt-3 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">
+Developer Contact:
+<a href="mailto:milandhoka5@gmail.com" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+milandhoka5@gmail.com
+</a>
+</div>
+</div>
+</div>
+</div>
+​<!-- Floating Toast Notification -->
+<div id="toast"
+class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-semibold border border-indigo-500/60 shadow-xl transition-all duration-200">
+Copied!
+</div>
+​<!-- Application Logic (Direct Gemini 3.0 Flash API — Single File, No Backend JS Needed) -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+// ==========================================================
+// OPTIONAL: তুমি চাইলে তোমার Gemini API Key এখানে বসাতে পারো,
+// অথবা ফাঁকা রেখে অ্যাপের Settings (⚙️) থেকে সেভ করতে পারো।
+// ==========================================================
+const DEFAULT_API_KEY = "";
+const DEFAULT_MODEL = "gemini-3-flash-preview"; // Gemini 3.0 Flash
+​const MODEL_LABELS = {
+"gemini-3-flash-preview": "Gemini 3.0 Flash",
+"gemini-3.6-flash": "Gemini 3.6 Flash",
+"gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite"
+};
+​// Safe localStorage wrapper
+const storage = {
+get(key, fallback = "") {
+try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+},
+set(key, val) {
+try { localStorage.setItem(key, val); } catch { /* ignore / }
+},
+remove(key) {
+try { localStorage.removeItem(key); } catch { / ignore */ }
+}
+};
+​// Reliable clipboard copy helper
+function copyTextReliable(text) {
+try {
+const tempArea = document.createElement("textarea");
+tempArea.value = text;
+tempArea.setAttribute("readonly", "");
+tempArea.style.position = "fixed";
+tempArea.style.top = "-9999px";
+document.body.appendChild(tempArea);
+tempArea.select();
+tempArea.setSelectionRange(0, tempArea.value.length);
+const success = document.execCommand("copy");
+document.body.removeChild(tempArea);
+return success;
+} catch {
+return false;
+}
+}
+​// Tool configuration registry
+const TOOLS = {
+humanize: { name: "Humanize Pro", icon: "✨", btnLabel: "✨ Run Humanize Pro" },
+simple:   { name: "Easy & Simple", icon: "💡", btnLabel: "💡 Simplify Text" },
+detector: { name: "AI Detector", icon: "🔍", btnLabel: "🔍 Scan AI Probability" },
+notes:    { name: "Smart Notes", icon: "📝", btnLabel: "📝 Generate Smart Notes" },
+polish:   { name: "Grammar & Polish", icon: "🎯", btnLabel: "🎯 Polish & Fix Grammar" }
+};
+​// Application State
+let currentMode = "humanize";
+let currentStyle = "Natural / Casual";
+let selectedModel = storage.get("ht_model", DEFAULT_MODEL);
+let customApiKey = storage.get("ht_api_key", "");
+​function getActiveApiKey() {
+return (customApiKey || DEFAULT_API_KEY).trim();
+}
+​// DOM Elements
+const toolCards = document.querySelectorAll(".tool-card");
+const activeModeLabel = document.getElementById("activeModeLabel");
+const runBtn = document.getElementById("runBtn");
+const runSpinner = document.getElementById("runSpinner");
+const runBtnText = document.getElementById("runBtnText");
+const inputText = document.getElementById("inputText");
+const wordStats = document.getElementById("wordStats");
+const detectedLang = document.getElementById("detectedLang");
+const styleChips = document.querySelectorAll(".style-chip");
+const languageSelect = document.getElementById("languageSelect");
+const strengthSelect = document.getElementById("strengthSelect");
+const errorBox = document.getElementById("errorBox");
+const outputCard = document.getElementById("outputCard");
+const outputTitle = document.getElementById("outputTitle");
+const outputText = document.getElementById("outputText");
+const outputStats = document.getElementById("outputStats");
+const modelFooterLabel = document.getElementById("modelFooterLabel");
+const scoreMeter = document.getElementById("scoreMeter");
+const aiScoreText = document.getElementById("aiScoreText");
+const humanScoreText = document.getElementById("humanScoreText");
+const scoreFill = document.getElementById("scoreFill");
+const toastEl = document.getElementById("toast");
+const apiStatusDot = document.getElementById("apiStatusDot");
+const apiNoticeBanner = document.getElementById("apiNoticeBanner");
+​// Sync API status indicator
+function updateApiStatusUI() {
+const hasKey = Boolean(getActiveApiKey());
+if (hasKey) {
+apiStatusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]";
+apiNoticeBanner.classList.add("hidden");
+} else {
+apiStatusDot.className = "w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]";
+apiNoticeBanner.classList.remove("hidden");
+}
+modelFooterLabel.textContent = "Processed via " + (MODEL_LABELS[selectedModel] || selectedModel);
+}
+updateApiStatusUI();
+​// Toast helper
+let toastTimer = null;
+function showToast(message) {
+toastEl.textContent = message;
+toastEl.classList.remove("opacity-0", "translate-y-4");
+toastEl.classList.add("opacity-100", "translate-y-0");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
+toastEl.classList.add("opacity-0", "translate-y-4");
+toastEl.classList.remove("opacity-100", "translate-y-0");
+}, 2200);
+}
+​// Theme management
+function applyTheme(theme) {
+const html = document.documentElement;
+if (theme === "dark") {
+html.classList.add("dark");
+document.getElementById("themeIcon").textContent = "☀️";
+} else {
+html.classList.remove("dark");
+document.getElementById("themeIcon").textContent = "🌙";
+}
+}
+​applyTheme(storage.get("ht_theme", "dark"));
+​document.getElementById("themeBtn").addEventListener("click", () => {
+const isDark = document.documentElement.classList.contains("dark");
+const nextTheme = isDark ? "light" : "dark";
+applyTheme(nextTheme);
+storage.set("ht_theme", nextTheme);
+});
+​// Tool Card Selection
+toolCards.forEach(card => {
+card.addEventListener("click", () => {
+toolCards.forEach(c => {
+c.classList.remove(
+"active", "border-indigo-500", "bg-indigo-50/70",
+"dark:bg-indigo-950/35", "shadow-md", "shadow-indigo-500/10"
+);
+c.classList.add("border-slate-200", "dark:border-slate-800", "bg-white", "dark:bg-surface-800");
+});
+​card.classList.remove("border-slate-200", "dark:border-slate-800", "bg-white", "dark:bg-surface-800");
+card.classList.add(
+"active", "border-indigo-500", "bg-indigo-50/70",
+"dark:bg-indigo-950/35", "shadow-md", "shadow-indigo-500/10"
+);
+​currentMode = card.dataset.mode;
+const tool = TOOLS[currentMode];
+activeModeLabel.textContent = ${tool.icon} Mode: ${tool.name};
+runBtnText.textContent = tool.btnLabel;
+showToast(Selected: ${tool.name});
+​document.getElementById("workspaceAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+});
+​// Style Chips Selection
+styleChips.forEach(chip => {
+chip.addEventListener("click", () => {
+styleChips.forEach(c => {
+c.classList.remove("active", "border-indigo-500", "bg-indigo-500/15", "text-indigo-700", "dark:text-indigo-200");
+c.classList.add("border-slate-200", "dark:border-slate-700", "bg-slate-50", "dark:bg-surface-900", "text-slate-600", "dark:text-slate-400");
+});
+chip.classList.remove("border-slate-200", "dark:border-slate-700", "bg-slate-50", "dark:bg-surface-900", "text-slate-600", "dark:text-slate-400");
+chip.classList.add("active", "border-indigo-500", "bg-indigo-500/15", "text-indigo-700", "dark:text-indigo-200");
+currentStyle = chip.dataset.style;
+});
+});
+​// Live Word Count & Auto Language Detection
+function updateStats() {
+const val = inputText.value;
+const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+wordStats.textContent = ${words} words • ${val.length} characters;
+​if (/[\u0980-\u09FF]/.test(val)) {
+detectedLang.textContent = "🌐 Detected: বাংলা (Bengali)";
+} else if (/[\u0900-\u097F]/.test(val)) {
+detectedLang.textContent = "🌐 Detected: हिन्दी (Hindi)";
+} else if (val.trim().length > 0) {
+detectedLang.textContent = "🌐 Detected: English / Latin";
+} else {
+detectedLang.textContent = "🌐 Auto-Language Match";
+}
+}
+inputText.addEventListener("input", updateStats);
+​// Quick Input Buttons
+document.getElementById("sampleBtn").addEventListener("click", () => {
+inputText.value = "In today's rapidly evolving digital landscape, artificial intelligence serves as a transformative catalyst that revolutionizes how individuals approach productivity. Furthermore, it is imperative to leverage these cutting-edge tools effectively in order to unlock unprecedented efficiency.";
+updateStats();
+showToast("Sample text loaded!");
+});
+​document.getElementById("pasteBtn").addEventListener("click", async () => {
+try {
+if (navigator.clipboard && navigator.clipboard.readText) {
+const clip = await navigator.clipboard.readText();
+if (clip) {
+inputText.value = clip;
+updateStats();
+showToast("Pasted from clipboard!");
+return;
+}
+}
+showToast("Tap inside the text box and paste manually.");
+inputText.focus();
+} catch {
+showToast("Tap inside the text box and paste manually.");
+inputText.focus();
+}
+});
+​document.getElementById("clearBtn").addEventListener("click", () => {
+inputText.value = "";
+updateStats();
+outputCard.classList.add("hidden");
+errorBox.classList.add("hidden");
+});
+​// Output Actions
+document.getElementById("copyBtn").addEventListener("click", () => {
+const ok = copyTextReliable(outputText.textContent);
+showToast(ok ? "Result copied to clipboard!" : "Please select and copy manually.");
+});
+​document.getElementById("copyEmailBtn").addEventListener("click", () => {
+const ok = copyTextReliable("milandhoka5@gmail.com");
+showToast(ok ? "Email copied: milandhoka5@gmail.com" : "milandhoka5@gmail.com");
+});
+​document.getElementById("downloadBtn").addEventListener("click", () => {
+try {
+const blob = new Blob([outputText.textContent], { type: "text/plain;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = HumanTouch-${currentMode}.txt;
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+URL.revokeObjectURL(url);
+showToast("Saved as .txt file!");
+} catch {
+showToast("Download unavailable in this browser view.");
+}
+});
+​document.getElementById("rerunBtn").addEventListener("click", () => processText());
+​// Build Prompt
+function buildPrompt(text) {
+const langRule = languageSelect.value === "Auto"
+? "Keep the exact same language as the input text."
+: Write the output strictly in ${languageSelect.value}.;
+const strength = strengthSelect.value;
+​switch (currentMode) {
+case "humanize":
+return Rewrite the text below so it sounds 100% natural, warm, and genuinely written by a real human. Tone: ${currentStyle}. Rewrite strength: ${strength}. Remove robotic AI phrases and vary sentence length naturally. ${langRule} Return ONLY the rewritten text.\n\nText:\n${text};
+case "simple":
+return Rewrite the text below in crystal-clear, easy everyday language so anyone can understand it immediately. Tone: ${currentStyle}. ${langRule} Return ONLY the simplified text.\n\nText:\n${text};
+case "detector":
+return Analyze the text below for AI-generated writing patterns. Start the very first line with "AI Probability: XX%" (replace XX with 0-100). Then list 2-3 brief clues found and 2 actionable tips to make it sound more human. ${langRule}\n\nText:\n${text};
+case "notes":
+return Convert the text below into clean, structured bullet-point study notes highlighting key facts and takeaways for easy revision. ${langRule}\n\nText:\n${text};
+default:
+return Fix all grammar, spelling, punctuation, and awkward phrasing in the text below while preserving the original meaning. Tone: ${currentStyle}. ${langRule} Return ONLY the polished text.\n\nText:\n${text};
+}
+}
+​// Main AI Processing Pipeline (Direct Gemini 3.0 Flash API)
+async function processText() {
+const rawText = inputText.value.trim();
+if (!rawText) {
+errorBox.textContent = "⚠️ Please paste or type some text first.";
+errorBox.classList.remove("hidden");
+return;
+}
+​const apiKey = getActiveApiKey();
+if (!apiKey) {
+errorBox.textContent = "🔑 Please add your Gemini API Key in Settings (⚙️) first.";
+errorBox.classList.remove("hidden");
+syncSettingsUI();
+openModal("settingsModal");
+return;
+}
+​errorBox.classList.add("hidden");
+scoreMeter.classList.add("hidden");
+runBtn.disabled = true;
+runSpinner.classList.remove("hidden");
+runBtnText.textContent = "Processing...";
+​const fullPrompt = buildPrompt(rawText);
+​try {
+const endpoint = https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(selectedModel)}:generateContent?key=${encodeURIComponent(apiKey)};
+​const res = await fetch(endpoint, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+contents: [{ parts: [{ text: fullPrompt }] }]
+})
+});
+​const data = await res.json();
+if (!res.ok) {
+throw new Error(data.error?.message || "Gemini API request failed. Please check your API key.");
+}
+​const finalResult = data.candidates?.[0]?.content?.parts?.[0]?.text || "No output returned.";
+​// Render Output
+outputTitle.textContent = ${TOOLS[currentMode].icon} Result — ${TOOLS[currentMode].name};
+outputText.textContent = finalResult.trim();
+const outWords = finalResult.trim().split(/\s+/).length;
+outputStats.textContent = ${outWords} words • ${finalResult.length} characters;
+modelFooterLabel.textContent = "Processed via " + (MODEL_LABELS[selectedModel] || selectedModel);
+​// AI Detector Meter
+if (currentMode === "detector") {
+const match = finalResult.match(/(\d{1,3})\s*%/);
+if (match) {
+const aiPct = Math.min(100, Math.max(0, parseInt(match[1], 10)));
+const humanPct = 100 - aiPct;
+aiScoreText.textContent = 🤖 AI Probability: ${aiPct}%;
+humanScoreText.textContent = 🧑 Human Score: ${humanPct}%;
+scoreFill.style.width = ${aiPct}%;
+scoreMeter.classList.remove("hidden");
+}
+}
+​outputCard.classList.remove("hidden");
+outputCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+​saveHistory(TOOLS[currentMode].name, rawText, finalResult.trim());
+​} catch (err) {
+errorBox.textContent = "⚠️ " + (err.message || "Unexpected error occurred.");
+errorBox.classList.remove("hidden");
+} finally {
+runBtn.disabled = false;
+runSpinner.classList.add("hidden");
+runBtnText.textContent = TOOLS[currentMode].btnLabel;
+}
+}
+​runBtn.addEventListener("click", processText);
+​// History Management
+function saveHistory(toolName, input, output) {
+try {
+const list = JSON.parse(storage.get("ht_history", "[]"));
+list.unshift({
+tool: toolName,
+input,
+output,
+time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+});
+storage.set("ht_history", JSON.stringify(list.slice(0, 15)));
+} catch { /* ignore */ }
+}
+​function renderHistory() {
+const container = document.getElementById("historyList");
+let list = [];
+try { list = JSON.parse(storage.get("ht_history", "[]")); } catch { list = []; }
+​if (!list.length) {
+container.innerHTML = <p class="text-center py-6 text-slate-500">No history yet. Process some text to see it here.</p>;
+return;
+}
+​container.innerHTML = "";
+list.forEach(item => {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition";
+btn.innerHTML = <div class="flex justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1"> <span>${item.tool}</span> <span>${item.time}</span> </div> <p class="text-xs text-slate-700 dark:text-slate-300 line-clamp-2"></p>;
+btn.querySelector("p").textContent = item.output;
+btn.addEventListener("click", () => {
+inputText.value = item.input;
+outputText.textContent = item.output;
+outputTitle.textContent = 🕒 Loaded — ${item.tool};
+outputCard.classList.remove("hidden");
+updateStats();
+closeModal("historyModal");
+showToast("Loaded from history!");
+});
+container.appendChild(btn);
+});
+}
+​document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+storage.remove("ht_history");
+renderHistory();
+showToast("History cleared!");
+});
+​// Modal Helpers
+function openModal(id) {
+document.getElementById(id).classList.remove("hidden");
+}
+function closeModal(id) {
+document.getElementById(id).classList.add("hidden");
+}
+​document.getElementById("historyBtn").addEventListener("click", () => {
+renderHistory();
+openModal("historyModal");
+});
+document.getElementById("helpBtn").addEventListener("click", () => openModal("helpModal"));
+​// Settings Modal Logic
+const modelSelect = document.getElementById("modelSelect");
+const apiKeyInput = document.getElementById("customApiKey");
+​function syncSettingsUI() {
+modelSelect.value = selectedModel;
+apiKeyInput.value = customApiKey;
+}
+​document.getElementById("settingsBtn").addEventListener("click", () => {
+syncSettingsUI();
+openModal("settingsModal");
+});
+​document.getElementById("bannerOpenSettingsBtn").addEventListener("click", () => {
+syncSettingsUI();
+openModal("settingsModal");
+});
+​document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+selectedModel = modelSelect.value;
+customApiKey = apiKeyInput.value.trim();
+storage.set("ht_model", selectedModel);
+storage.set("ht_api_key", customApiKey);
+updateApiStatusUI();
+closeModal("settingsModal");
+showToast("API Key & Model saved!");
+});
+​document.querySelectorAll("[data-close]").forEach(btn => {
+btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+​document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+backdrop.addEventListener("click", (e) => {
+if (e.target === backdrop) backdrop.classList.add("hidden");
+});
+});
+});
+</script>
 </body>
 </html>
